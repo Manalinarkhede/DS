@@ -1,0 +1,106 @@
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+dataset = sns.load_dataset('titanic')
+
+print(dataset.head())
+
+print(dataset.info())
+
+print(dataset.describe())
+
+# Histogram of fare
+plt.figure(figsize=(8,5))
+sns.histplot(dataset['fare'], bins=10, kde=False)
+
+plt.title("Distribution of Ticket Fare")
+plt.xlabel("Fare")
+plt.ylabel("Number of Passengers")
+
+plt.show()
+
+# Count plot
+sns.countplot(x='sex', data=dataset)
+plt.title("Count of Male and Female Passengers")
+plt.show()
+
+# Bar plot
+sns.barplot(x='sex', y='age', data=dataset)
+plt.title("Average Age of Passengers")
+plt.show()
+
+# Box plot
+sns.boxplot(x='sex', y='age', data=dataset)
+plt.title("Age Distribution by Gender")
+plt.show()
+
+# Violin plot
+sns.violinplot(x='sex', y='age', data=dataset)
+plt.title("Violin Plot of Age by Gender")
+plt.show()
+
+# Heatmap
+corr = dataset.corr(numeric_only=True)
+
+plt.figure(figsize=(10,7))
+sns.heatmap(corr, annot=True)
+
+plt.title("Correlation Heatmap")
+plt.show()
+
+# THEORY
+
+# Data Visualization:
+# Data visualization is the graphical representation of data.
+# It helps to understand patterns, trends, relationships and distribution in data.
+# Visualization makes complex data easy to analyze and interpret.
+
+# Seaborn Library:
+# Seaborn is a Python data visualization library based on matplotlib.
+# It provides attractive and informative statistical graphics.
+# It is mainly used for plotting graphs and analyzing datasets easily.
+
+# Titanic Dataset:
+# Titanic dataset contains information about passengers such as age, gender,
+# fare, passenger class, survival status etc.
+# It contains 891 rows and multiple columns.
+
+# Histogram:
+# Histogram is used to show frequency distribution of continuous data.
+# It divides data into intervals called bins.
+# In this assignment histogram is used to visualize distribution of ticket fare.
+
+# Count Plot:
+# Count plot displays count of categorical values.
+# It is used to count number of male and female passengers.
+
+# Bar Plot:
+# Bar plot represents average or aggregate values of numeric data
+# with respect to categorical data.
+# Here it shows average age of passengers based on gender.
+
+# Box Plot:
+# Box plot displays data distribution using quartiles.
+# It helps to detect median, spread of data and outliers.
+
+# Violin Plot:
+# Violin plot is similar to box plot but also shows density distribution.
+# Wider area indicates higher concentration of data points.
+
+# Heatmap:
+# Heatmap represents correlation between numeric variables using colors.
+# Correlation values range from -1 to 1.
+# Values close to 1 indicate strong positive relation.
+# Values close to -1 indicate strong negative relation.
+
+# Correlation:
+# Correlation measures relationship between two variables.
+# Positive correlation means both variables increase together.
+# Negative correlation means one variable increases while other decreases.
+
+# Conclusion:
+# In this assignment, different visualization techniques are used on Titanic dataset.
+# Histogram is used to study fare distribution.
+# Various plots help in understanding patterns, relationships and statistical insights from data.

@@ -1,0 +1,173 @@
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+# Step 1: Load the dataset
+# Using the Seaborn version for easier plotting with 'species' as a column
+df = sns.load_dataset('iris')
+
+# --- Task 1: Scan Dataset & List Features ---
+print("Dataset Info:")
+print(df.info())
+print("\nFirst 5 rows:")
+print(df.head())
+
+# --- Task 2: Histograms (Feature Distributions) ---
+# Visualizes the spread and skewness of individual numerical features
+plt.figure(figsize=(10, 8))
+features = ['sepal_length', 'sepal_width', 'petal_length', 'petal_width']
+for i, feature in enumerate(features):
+    plt.subplot(2, 2, i+1)
+    sns.histplot(df[feature], kde=True, color='skyblue')
+    plt.title(f'Distribution of {feature}')
+
+plt.tight_layout()
+plt.show()
+
+# --- Task 3: Boxplots (Identify Outliers & Variation) ---
+# Compares features across species and visually identifies data points outside whiskers
+plt.figure(figsize=(10, 8))
+for i, feature in enumerate(features):
+    plt.subplot(2, 2, i+1)
+    sns.boxplot(x='species', y=feature, data=df)
+    plt.title(f'{feature} by Species')
+
+plt.tight_layout()
+plt.show()
+
+# --- Task 4: Compare Distributions & Identify Outliers (Statistical) ---
+print("\n--- Inferences (IQR Method) ---")
+for feature in features:
+    # Calculate IQR to mathematically identify outliers
+    Q1 = df[feature].quantile(0.25)
+    Q3 = df[feature].quantile(0.75)
+    IQR = Q3 - Q1
+
+    lower_bound = Q1 - 1.5 * IQR
+    upper_bound = Q3 + 1.5 * IQR
+
+    outliers = df[(df[feature] < lower_bound) | (df[feature] > upper_bound)]
+
+    if not outliers.empty:
+        print(f"Feature '{feature}' has {len(outliers)} total outliers.")
+    else:
+        print(f"Feature '{feature}' has no significant outliers.")
+
+# THEORY
+
+# Data Visualization:
+# Data visualization is the graphical representation of data using plots and charts.
+# It helps to understand patterns, relationships, trends and distribution of data easily.
+# Visualization is very important in Data Science and Machine Learning because it
+# converts complex numerical data into understandable graphical form.
+
+# Iris Dataset:
+# Iris dataset is one of the most popular datasets used in machine learning.
+# It contains information about iris flowers of three different species:
+# Iris-setosa, Iris-versicolor and Iris-virginica.
+# The dataset contains four numerical features:
+# 1. sepal_length
+# 2. sepal_width
+# 3. petal_length
+# 4. petal_width
+# The target column is species.
+
+# Pandas Library:
+# Pandas is a Python library used for data manipulation and analysis.
+# It provides DataFrame structure which helps in storing and processing tabular data.
+
+# NumPy Library:
+# NumPy is a Python library used for numerical operations.
+# It provides support for arrays, mathematical functions and statistical calculations.
+
+# Matplotlib Library:
+# Matplotlib is a plotting library used for creating graphs and charts.
+# It provides functions for drawing histograms, line plots, scatter plots etc.
+
+# Seaborn Library:
+# Seaborn is an advanced visualization library built on top of matplotlib.
+# It provides attractive and informative statistical graphics with less code.
+
+# Dataset Scanning:
+# Dataset scanning means analyzing the structure and content of dataset.
+# Functions like info() and head() are used for dataset scanning.
+# info() displays column names, data types and null values.
+# head() displays first few rows of dataset.
+
+# Histograms:
+# Histogram is used to display frequency distribution of numerical data.
+# It divides data into intervals called bins.
+# Histogram helps to understand:
+# - Data distribution
+# - Data spread
+# - Skewness
+# - Concentration of values
+
+# KDE Curve:
+# KDE stands for Kernel Density Estimation.
+# It is a smooth curve added over histogram to estimate probability density.
+# KDE helps in understanding shape of distribution more clearly.
+
+# Skewness:
+# Skewness represents asymmetry in data distribution.
+# If data is balanced equally on both sides, distribution is symmetric.
+# Positive skew means tail extends towards right side.
+# Negative skew means tail extends towards left side.
+
+# Box Plot:
+# Box plot is a graphical method to represent data distribution using quartiles.
+# It displays:
+# - Minimum value
+# - First Quartile (Q1)
+# - Median (Q2)
+# - Third Quartile (Q3)
+# - Maximum value
+# - Outliers
+
+# Quartiles:
+# Quartiles divide dataset into four equal parts.
+# Q1 represents 25% data.
+# Q2 represents median or middle value.
+# Q3 represents 75% data.
+
+# Median:
+# Median is the middle value of sorted dataset.
+# It divides dataset into two equal halves.
+
+# Interquartile Range (IQR):
+# IQR = Q3 - Q1
+# It measures spread of middle 50% data.
+# IQR is used for detecting outliers.
+
+# Outliers:
+# Outliers are abnormal data points far away from normal range.
+# In boxplot, outliers are shown as dots outside whiskers.
+
+# IQR Method for Outlier Detection:
+# Outliers are calculated using:
+# Lower Bound = Q1 - 1.5 * IQR
+# Upper Bound = Q3 + 1.5 * IQR
+# Any value outside these limits is considered an outlier.
+
+# Feature Distribution Comparison:
+# Comparing distributions helps to understand variation between features.
+# It also helps to identify:
+# - Similarities between features
+# - Presence of skewness
+# - Presence of outliers
+# - Variation among species
+
+# Importance of Visualization:
+# Visualization helps in:
+# - Better understanding of dataset
+# - Detecting anomalies
+# - Identifying patterns and trends
+# - Improving data preprocessing
+# - Supporting decision making in machine learning
+
+# Conclusion:
+# In this experiment, histogram and boxplot are used for visualization of Iris dataset.
+# Histograms help to study feature distributions and skewness.
+# Boxplots help to compare feature variations and identify outliers using IQR method.
+# Visualization improves understanding of dataset before applying machine learning algorithms.

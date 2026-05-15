@@ -1,0 +1,299 @@
+import pandas as pd
+import math
+
+D1 = 'I love data science'
+D2 = 'I love machine learning'
+
+# Tokenization
+bagA = D1.lower().split()
+bagB = D2.lower().split()
+uniqueWords = set(bagA).union(set(bagB))
+
+# Term Counts
+dictA = dict.fromkeys(uniqueWords, 0)
+for word in bagA: dictA[word] += 1
+dictB = dict.fromkeys(uniqueWords, 0)
+for word in bagB: dictB[word] += 1
+
+# TF Calculation
+def computeTF(wordDict, bagOfWords):
+    tfDict = {}
+    count = len(bagOfWords)
+    for word, val in wordDict.items():
+        tfDict[word] = val / float(count)
+    return tfDict
+
+# IDF Calculation
+def computeIDF(docList):
+    N = len(docList)
+    idfDict = dict.fromkeys(docList[0].keys(), 0)
+    for doc in docList:
+        for word, val in doc.items():
+            if val > 0: idfDict[word] += 1
+    for word, val in idfDict.items():
+        idfDict[word] = math.log(N / float(val))
+    return idfDict
+
+# TF-IDF Calculation
+def computeTFIDF(tfBag, idfs):
+    tfidf = {}
+    for word, val in tfBag.items():
+        tfidf[word] = val * idfs[word]
+    return tfidf
+
+# Execution
+tfA = computeTF(dictA, bagA)
+tfB = computeTF(dictB, bagB)
+idfs = computeIDF([dictA, dictB])
+tfidfA = computeTFIDF(tfA, idfs)
+tfidfB = computeTFIDF(tfB, idfs)
+
+# Resulting Matrix
+df = pd.DataFrame([tfidfA, tfidfB], index=['D1', 'D2'])
+print("TF-IDF Matrix:")
+print(df)
+
+import nltk
+import re
+from nltk.tokenize import sent_tokenize, word_tokenize
+from nltk.corpus import stopwords
+from nltk.stem import PorterStemmer
+nltk.download('punkt_tab')
+nltk.download('punkt')
+nltk.download('averaged_perceptron_tagger_eng')
+
+# Step 1: Download required resources
+nltk.download('punkt')
+nltk.download('stopwords')
+nltk.download('averaged_perceptron_tagger')
+
+# Step 2 & 3: Tokenization
+text = "Tokenization is the first step in text analytics. The process of breaking text into paragraphs, sentences, or words."
+print("--- Sentence Tokenization ---")
+print(sent_tokenize(text))
+
+print("\n--- Word Tokenization ---")
+tokens = word_tokenize(text)
+print(tokens)
+
+# Step 4: Stop Words Removal & Cleaning
+stop_words = set(stopwords.words("english"))
+clean_text = re.sub('[^a-zA-Z]', ' ', text)
+word_tokens = word_tokenize(clean_text.lower())
+filtered_text = [w for w in word_tokens if w not in stop_words]
+
+print("\n--- Filtered Text (No Stop Words) ---")
+print(filtered_text)
+
+# Step 5 & 6: Stemming
+ps = PorterStemmer()
+words_to_stem = ["wait", "waiting", "waited", "waits"]
+stemmed_words = [ps.stem(w) for w in words_to_stem]
+
+print("\n--- Stemming Results ---")
+print(dict(zip(words_to_stem, stemmed_words)))
+
+# Step 7: POS Tagging
+data = "The pink sweater fit her perfectly"
+pos_tokens = word_tokenize(data)
+print("\n--- POS Tagging ---")
+print(nltk.pos_tag(pos_tokens))
+
+# THEORY
+
+# Natural Language Processing (NLP):
+# Natural Language Processing is a branch of Artificial Intelligence
+# that helps computers understand, process and analyze human language.
+# NLP is used in applications like chatbots, machine translation,
+# spam filtering, sentiment analysis and text summarization.
+
+# Text Analytics:
+# Text analytics is the process of extracting meaningful information
+# from textual data using computational techniques.
+# It converts unstructured text into structured information.
+
+# Lemmatization is a Natural Language Processing (NLP) technique
+# used to reduce a word to its base or dictionary form called "Lemma".
+
+# Unlike stemming, lemmatization converts words into meaningful
+# root words using vocabulary and grammatical analysis.
+
+# Example:
+# "running"  -> "run"
+# "better"   -> "good"
+# "studies"  -> "study"
+
+# Tokenization:
+# Tokenization is the process of breaking text into smaller units called tokens.
+# Tokens can be words, sentences or paragraphs.
+# It is the first step in text preprocessing.
+
+# Sentence Tokenization:
+# Sentence tokenization divides a paragraph into individual sentences.
+# Example:
+# "I love AI. It is interesting."
+# becomes:
+# ["I love AI.", "It is interesting."]
+
+# Word Tokenization:
+# Word tokenization divides a sentence into individual words.
+# Example:
+# "I love data science"
+# becomes:
+# ["I", "love", "data", "science"]
+
+# Lowercase Conversion:
+# Lowercase conversion converts all words into lowercase letters.
+# It helps in avoiding duplication of words like:
+# "Data" and "data"
+
+# Bag of Words (BoW):
+# Bag of Words is a text representation technique.
+# It represents text using word frequency without considering grammar or order.
+# Every unique word becomes a feature.
+
+# Example:
+# D1 = "I love data science"
+# D2 = "I love machine learning"
+
+# Unique Words:
+# {I, love, data, science, machine, learning}
+
+# Term Count:
+# Term count represents how many times a word appears in a document.
+# Example:
+# In D1:
+# "love" appears 1 time.
+
+# Term Frequency (TF):
+# TF measures importance of a word in a document.
+# It is calculated as:
+
+# TF = (Number of times word appears in document) /
+#      (Total number of words in document)
+
+# A high TF value means the word is important in that document.
+
+# Inverse Document Frequency (IDF):
+# IDF measures how unique or rare a word is across all documents.
+# Common words get low IDF values.
+# Rare words get high IDF values.
+
+# Formula:
+# IDF = log(Total Number of Documents /
+#           Number of Documents containing the word)
+
+# Example:
+# If a word appears in all documents, IDF becomes low.
+
+# TF-IDF:
+# TF-IDF stands for Term Frequency - Inverse Document Frequency.
+# It combines TF and IDF to determine important words in documents.
+
+# Formula:
+# TF-IDF = TF * IDF
+
+# TF-IDF gives high score to words that:
+# - Appear frequently in one document
+# - Appear rarely in other documents
+
+# TF-IDF Matrix:
+# TF-IDF values of all words are stored in tabular form called TF-IDF Matrix.
+# Rows represent documents and columns represent words.
+
+# Pandas DataFrame:
+# Pandas DataFrame is used to display TF-IDF values in table format.
+# It organizes data into rows and columns.
+
+# NLTK Library:
+# NLTK (Natural Language Toolkit) is a Python library used for NLP tasks.
+# It provides tools for:
+# - Tokenization
+# - Stop word removal
+# - Stemming
+# - POS tagging
+# - Text processing
+
+# nltk.download():
+# nltk.download() downloads required datasets and resources for NLP tasks.
+
+# Stop Words:
+# Stop words are common words that do not carry important meaning.
+# Examples:
+# "is", "the", "of", "and"
+
+# Stop Word Removal:
+# Stop word removal improves efficiency and reduces unnecessary words.
+# It helps focus only on meaningful words.
+
+# Text Cleaning:
+# Text cleaning removes unwanted symbols, punctuation and numbers.
+# Regular expressions (re module) are used for cleaning text.
+
+# Regular Expression (Regex):
+# Regex is used for pattern matching and text processing.
+# Example:
+# re.sub('[^a-zA-Z]', ' ', text)
+# removes all characters except alphabets.
+
+# Stemming:
+# Stemming reduces words to their root form.
+# Example:
+# waiting -> wait
+# waited -> wait
+# waits -> wait
+
+# Porter Stemmer:
+# Porter Stemmer is a stemming algorithm provided by NLTK.
+# It removes suffixes from words to obtain root words.
+
+# Advantages of Stemming:
+# - Reduces vocabulary size
+# - Improves text matching
+# - Simplifies text analysis
+
+# POS Tagging:
+# POS stands for Part Of Speech tagging.
+# It identifies grammatical category of each word.
+
+# Examples of POS tags:
+# NN  -> Noun
+# VB  -> Verb
+# JJ  -> Adjective
+# RB  -> Adverb
+
+# Example:
+# "The pink sweater fit her perfectly"
+
+# Output:
+# The -> Determiner
+# pink -> Adjective
+# sweater -> Noun
+# fit -> Verb
+
+# Importance of POS Tagging:
+# - Helps understand sentence structure
+# - Improves language understanding
+# - Used in machine translation and chatbots
+
+# Machine Learning and NLP:
+# NLP preprocessing techniques help convert text into numerical form.
+# Machine learning models cannot directly understand raw text data.
+# Techniques like TF-IDF help transform text into meaningful numeric features.
+
+# Applications of NLP:
+# - Chatbots
+# - Spam detection
+# - Sentiment analysis
+# - Text summarization
+# - Machine translation
+# - Search engines
+# - Recommendation systems
+
+# Conclusion:
+# In this experiment, various NLP preprocessing techniques are implemented.
+# Tokenization divides text into words and sentences.
+# Stop word removal and stemming improve text quality.
+# TF-IDF identifies important words in documents.
+# POS tagging identifies grammatical roles of words.
+# These preprocessing techniques are essential for text mining and NLP applications.

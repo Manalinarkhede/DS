@@ -1,0 +1,298 @@
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+
+from sklearn.datasets import load_boston
+from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LinearRegression
+from sklearn.metrics import mean_squared_error
+from sklearn.metrics import r2_score
+
+
+# Load Boston Dataset
+boston = load_boston()
+
+# Create DataFrame
+data = pd.DataFrame(
+    boston.data,
+    columns=boston.feature_names
+)
+
+# Add target variable
+data['PRICE'] = boston.target
+
+
+# Display dataset
+print("Boston Housing Dataset")
+print(data.head())
+print()
+
+
+# Check missing values
+print("Missing Values")
+print(data.isnull().sum())
+print()
+
+
+# Independent and Dependent variables
+x = data.drop(['PRICE'], axis=1)
+
+y = data['PRICE']
+
+
+# Split dataset into training and testing
+xtrain, xtest, ytrain, ytest = train_test_split(
+    x,
+    y,
+    test_size=0.2,
+    random_state=0
+)
+
+
+# Create Linear Regression Model
+lm = LinearRegression()
+
+model = lm.fit(xtrain, ytrain)
+
+
+# Predict values
+ytrain_pred = lm.predict(xtrain)
+
+ytest_pred = lm.predict(xtest)
+
+
+# Training Data Performance
+print("Training Data Performance")
+train_mse = mean_squared_error(ytrain, ytrain_pred)
+
+train_r2 = r2_score(ytrain, ytrain_pred)
+
+print("Training MSE:", train_mse)
+
+print("Training R2 Score:", train_r2)
+print()
+
+
+# Testing Data Performance
+print("Testing Data Performance")
+
+test_mse = mean_squared_error(ytest, ytest_pred)
+
+test_r2 = r2_score(ytest, ytest_pred)
+
+print("Testing MSE:", test_mse)
+
+print("Testing R2 Score:", test_r2)
+print()
+
+
+# RMSE
+rmse = np.sqrt(test_mse)
+
+print("RMSE:", rmse)
+print()
+
+
+# Coefficients
+coefficients = pd.DataFrame({
+    'Feature': x.columns,
+    'Coefficient': lm.coef_
+})
+
+print("Model Coefficients")
+print(coefficients)
+print()
+
+
+# Scatter Plot
+plt.scatter(
+    ytrain,
+    ytrain_pred,
+    c='blue',
+    marker='o',
+    label='Training Data'
+)
+
+plt.scatter(
+    ytest,
+    ytest_pred,
+    c='green',
+    marker='s',
+    label='Testing Data'
+)
+
+plt.xlabel("True Values")
+
+plt.ylabel("Predicted Values")
+
+plt.title("True Value vs Predicted Value")
+
+plt.legend(loc='upper left')
+
+plt.show()
+
+"""
+PRACTICAL EXPLANATION
+
+In this practical, Linear Regression was performed
+on the Boston Housing Dataset using Python.
+
+The objective of this practical is to predict
+house prices using different features available
+in the dataset.
+
+The Boston Housing dataset contains:
+- 506 rows
+- 13 input features
+- 1 target variable (PRICE)
+
+The target variable:
+PRICE = price of house
+
+
+OPERATIONS PERFORMED
+
+1. Dataset Loading
+- Boston Housing dataset was loaded using sklearn.
+- Dataset was converted into pandas DataFrame.
+
+2. Data Inspection
+- First 5 rows of dataset were displayed.
+- Missing values were checked using isnull().
+
+3. Independent and Dependent Variables
+- Input features were stored in x.
+- Target variable PRICE was stored in y.
+
+4. Train Test Split
+- Dataset was divided into:
+  Training Data = 80%
+  Testing Data = 20%
+
+Training data is used to train the model.
+Testing data is used to test model performance.
+
+5. Linear Regression Model
+- LinearRegression() model was created.
+- fit() function was used to train the model.
+
+6. Prediction
+- Model predicted house prices for:
+  training dataset
+  testing dataset
+
+7. Performance Evaluation
+The following metrics were calculated:
+- Mean Squared Error (MSE)
+- R2 Score
+- Root Mean Squared Error (RMSE)
+
+8. Coefficients
+- Coefficients for all features were displayed.
+- Coefficients show effect of each feature
+  on house price.
+
+9. Visualization
+- Scatter plot was used to compare:
+  True values
+  Predicted values
+
+If points are close together,
+model performance is better.
+
+
+THEORY OF LINEAR REGRESSION
+
+Linear Regression is a supervised machine learning
+algorithm used for prediction.
+
+It finds relationship between:
+- independent variables
+- dependent variable
+
+Equation of Linear Regression:
+
+Y = mX + b
+
+Where:
+Y = dependent variable
+X = independent variable
+m = slope
+b = intercept
+
+Linear Regression predicts continuous values
+such as:
+- house prices
+- salary
+- temperature
+
+
+THEORY OF TRAINING AND TESTING DATA
+
+Training Data:
+- Used to train machine learning model.
+
+Testing Data:
+- Used to test performance of model.
+
+Why split dataset?
+- To check how model performs on unseen data.
+
+
+THEORY OF MEAN SQUARED ERROR (MSE)
+
+MSE measures average squared error between:
+- actual value
+- predicted value
+
+Formula:
+
+MSE = Σ(actual - predicted)^2 / n
+
+Lower MSE means better model performance.
+
+
+THEORY OF ROOT MEAN SQUARED ERROR (RMSE)
+
+RMSE is square root of MSE.
+
+Formula:
+
+RMSE = √MSE
+
+It measures prediction error in same unit
+as target variable.
+
+
+THEORY OF R2 SCORE
+
+R2 Score measures how well regression model
+fits the data.
+
+Range:
+0 to 1
+
+R2 close to 1:
+- model is good
+
+R2 close to 0:
+- model is poor
+
+
+THEORY OF SCATTER PLOT
+
+Scatter plot shows relationship between:
+- actual values
+- predicted values
+
+If points are near straight line,
+prediction accuracy is better.
+
+
+CONCLUSION
+
+1. Linear Regression model was created successfully.
+2. House prices were predicted using dataset features.
+3. Model performance was evaluated using MSE, RMSE and R2 Score.
+4. Scatter plot was used for visualization.
+"""

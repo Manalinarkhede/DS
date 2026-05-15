@@ -1,0 +1,151 @@
+"""
+THEORY:
+
+1. Naive Bayes Classifier
+- Naive Bayes is a supervised machine learning classification algorithm.
+- It is based on Bayes Theorem.
+- It is mainly used for classification problems.
+- It assumes that all features are independent of each other.
+- It works well for small and large datasets.
+
+2. Bayes Theorem
+
+P(A|B) = [ P(B|A) * P(A) ] / P(B)
+
+Where:
+- P(A|B) = Probability of A given B
+- P(B|A) = Probability of B given A
+- P(A) = Prior Probability
+- P(B) = Evidence Probability
+
+3. Prior Probability
+- Probability calculated before observing other information.
+- Example:
+  P(Rain), P(Play)
+
+4. Conditional Probability
+- Probability of an event occurring based on another event.
+- Example:
+  Probability of playing tennis if weather is sunny.
+
+5. Gaussian Naive Bayes
+- Used for continuous numerical data.
+- Assumes data follows normal distribution.
+
+6. Confusion Matrix
+- Used to evaluate classification model performance.
+
+Terms:
+- TP → True Positive
+- TN → True Negative
+- FP → False Positive
+- FN → False Negative
+
+7. Evaluation Metrics
+- Accuracy  = (TP + TN) / Total
+- Error Rate = (FP + FN) / Total
+- Precision = TP / (TP + FP)
+- Recall = TP / (TP + FN)
+
+WHAT IS DONE IN THIS PRACTICAL:
+- Loaded Iris dataset.
+- Created DataFrame using pandas.
+- Checked dataset structure.
+- Split data into training and testing datasets.
+- Applied feature scaling.
+- Trained Gaussian Naive Bayes model.
+- Predicted output values.
+- Generated confusion matrix.
+- Calculated Accuracy, Precision, Recall and Error Rate.
+- Evaluated model performance.
+
+IMPORTANT FUNCTIONS USED:
+- load_iris() → Loads Iris dataset.
+- train_test_split() → Splits dataset.
+- StandardScaler() → Scales data.
+- GaussianNB() → Creates Naive Bayes model.
+- fit() → Trains model.
+- predict() → Predicts output.
+- confusion_matrix() → Creates confusion matrix.
+- accuracy_score() → Calculates accuracy.
+- precision_score() → Calculates precision.
+- recall_score() → Calculates recall.
+
+VIVA QUESTIONS:
+1. What is Naive Bayes?
+2. What is Bayes Theorem?
+3. What is Prior Probability?
+4. What is Conditional Probability?
+5. What is Gaussian Naive Bayes?
+6. What is confusion matrix?
+7. Define TP, TN, FP, FN.
+8. Why feature scaling is used?
+9. What is accuracy?
+10. What is precision and recall?
+"""
+
+
+import pandas as pd
+
+from sklearn.datasets import load_iris
+from sklearn.model_selection import train_test_split
+from sklearn.naive_bayes import GaussianNB
+
+from sklearn.metrics import confusion_matrix
+from sklearn.metrics import accuracy_score
+from sklearn.metrics import precision_score
+from sklearn.metrics import recall_score
+
+# Load Iris dataset
+iris = load_iris()
+
+# Create DataFrame
+df = pd.DataFrame(iris.data, columns=iris.feature_names)
+
+# Add target column
+df['Species'] = iris.target
+
+# Independent and dependent variables
+X = df.iloc[:, :-1]
+y = df.iloc[:, -1]
+
+# Split dataset
+X_train, X_test, y_train, y_test = train_test_split(
+    X,
+    y,
+    test_size=0.3,
+    random_state=0
+)
+
+# Create model
+model = GaussianNB()
+
+# Train model
+model.fit(X_train, y_train)
+
+# Predict output
+y_pred = model.predict(X_test)
+
+# Confusion Matrix
+cm = confusion_matrix(y_test, y_pred)
+
+print("Confusion Matrix:")
+print(cm)
+
+# Accuracy
+accuracy = accuracy_score(y_test, y_pred)
+
+# Precision
+precision = precision_score(y_test, y_pred, average='micro')
+
+# Recall
+recall = recall_score(y_test, y_pred, average='micro')
+
+# Error Rate
+error_rate = 1 - accuracy
+
+print("\nAccuracy :", accuracy)
+print("Error Rate :", error_rate)
+print("Precision :", precision)
+print("Recall :", recall)
+

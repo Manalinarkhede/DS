@@ -1,0 +1,219 @@
+import pandas as pd
+from sklearn.datasets import load_iris
+from sklearn.preprocessing import LabelEncoder
+from sklearn.preprocessing import MinMaxScaler
+
+# Load iris dataset from sklearn
+iris_data = load_iris()
+
+# Create dataframe
+iris = pd.DataFrame(
+    iris_data.data,
+    columns=['Sepal_Length', 'Sepal_Width', 'Petal_Length', 'Petal_Width']
+)
+
+# Add species names
+iris['Species'] = iris_data.target
+
+# Convert numeric target to flower names
+iris['Species'] = iris['Species'].replace(
+    [0, 1, 2],
+    ['setosa', 'versicolor', 'virginica']
+)
+
+# Print dataset
+print("Iris Dataset")
+print(iris.head())
+print()
+
+# Basic inspection
+print("Shape of dataset:")
+print(iris.shape)
+print()
+
+print("Column names:")
+print(iris.columns)
+print()
+
+print("Data types:")
+print(iris.dtypes)
+print()
+
+# Slice examples
+print("6th Row")
+print(iris.iloc[5])
+print()
+
+print("First 3 rows with selected columns")
+print(iris.loc[:2, ['Sepal_Length', 'Petal_Length']])
+print()
+
+# Label Encoding
+encoder = LabelEncoder()
+
+iris['Species_Encoded'] = encoder.fit_transform(iris['Species'])
+
+print("After Label Encoding")
+print(iris[['Species', 'Species_Encoded']].head())
+print()
+
+# Min-Max Scaling
+scaler = MinMaxScaler()
+
+iris[['Sepal_Length',
+      'Sepal_Width',
+      'Petal_Length',
+      'Petal_Width']] = scaler.fit_transform(
+
+    iris[['Sepal_Length',
+          'Sepal_Width',
+          'Petal_Length',
+          'Petal_Width']]
+)
+
+# Final dataset
+print("Final Dataset")
+print(iris.head())
+
+
+"""
+PRACTICAL SUMMARY
+
+In this practical, Data Preprocessing and Normalization
+were performed on the Iris Dataset using pandas and sklearn.
+
+The Iris dataset was loaded from sklearn and converted
+into a pandas DataFrame.
+
+The dataset contains:
+1. Sepal Length
+2. Sepal Width
+3. Petal Length
+4. Petal Width
+5. Species
+
+The Species column contains:
+- setosa
+- versicolor
+- virginica
+
+The following operations were performed:
+- Displayed dataset
+- Checked shape of dataset
+- Displayed column names
+- Checked data types
+- Selected rows and columns using loc and iloc
+- Applied Label Encoding
+- Applied Min-Max Scaling
+- Displayed final processed dataset
+
+
+THEORY OF DATA PREPROCESSING
+
+Data Preprocessing is the process of converting raw data
+into clean and useful data before applying machine learning.
+
+It helps to:
+- improve data quality
+- improve model accuracy
+- remove inconsistencies
+- prepare data for analysis
+
+Common preprocessing steps:
+- handling missing values
+- encoding categorical data
+- feature scaling
+- normalization
+
+
+THEORY OF LABEL ENCODING
+
+Label Encoding converts categorical text data into numeric values.
+
+Example:
+setosa -> 0
+versicolor -> 1
+virginica -> 2
+
+Machine learning algorithms require numeric input,
+therefore encoding is necessary.
+
+
+THEORY OF NORMALIZATION
+
+Normalization is used to scale numeric values into a common range.
+
+Min-Max Scaling formula:
+
+(x - min) / (max - min)
+
+After normalization:
+- minimum value becomes 0
+- maximum value becomes 1
+
+Advantages:
+- improves model performance
+- prevents large values from dominating
+- useful for machine learning algorithms
+
+
+OBJECTIVE
+
+1. To understand data preprocessing.
+2. To perform label encoding.
+3. To apply normalization.
+4. To prepare data for machine learning.
+"""
+
+"""
+Data Wrangling
+
+Data Wrangling is the process of cleaning, organizing,
+transforming, and preparing raw data into a useful format
+for analysis and machine learning.
+
+It is also called Data Munging.
+
+Real-world data may contain:
+- missing values
+- duplicate data
+- incorrect values
+- inconsistent formats
+- unnecessary columns
+
+Data wrangling helps to improve data quality and make
+the dataset suitable for analysis.
+
+Common steps in data wrangling:
+1. Handling missing values
+- removing rows or columns
+- replacing with mean, median, or mode
+- filling with default values
+2. Removing duplicates
+3. Filtering data
+4. Converting data types
+5. Encoding categorical data
+6. Merging datasets
+7. Scaling and normalization
+
+Advantages:
+- improves accuracy of analysis
+- makes data clean and structured
+- helps in better decision making
+- improves machine learning performance
+"""
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,362 @@
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+
+data = {
+    'Math_Score': [78, 65, 70, 90, 85, np.nan, 76, 88, 95, 67,
+                   72, 81, 79, 300, 68, 74, 91, 83, 69, 77,
+                   66, 84, 73, 80, 71, 75, 89, 92, 64, 82],
+
+    'Reading_Score': [80, 76, 79, 91, 88, 77, np.nan, 85, 93, 72,
+                      74, 82, 81, 95, 70, 73, 90, 84, 71, 78,
+                      69, 86, 75, 83, 72, 76, 88, 91, 68, 80],
+
+    'Writing_Score': [75, 68, 72, 89, 86, 70, 74, np.nan, 92, 66,
+                      71, 79, 78, 94, 65, 72, 88, 82, 67, 76,
+                      64, 83, 70, 81, 69, 73, 87, 90, 63, 80],
+
+    'Placement_Score': [85, 78, 80, 95, 92, 79, 82, 88, 97, 75,
+                        77, 86, 84, 99, 74, 81, 94, 89, 76, 83,
+                        73, 90, 78, 87, 77, 80, 93, 96, 72, 85],
+
+    'Club_Join_Year': [2018, 2019, 2020, 2021, 2018,
+                       2019, 2020, 2021, 2018, 2019,
+                       2020, 2021, 2018, 2019, 2020,
+                       2021, 2018, 2019, 2020, 2021,
+                       2018, 2019, 2020, 2021, 2018,
+                       2019, 2020, 2021, 2018, 2019],
+
+    'Placement_Offer_Count': [2, 1, 2, 4, 3, 1, 2, 3, 5, 1,
+                              2, 3, 2, 5, 1, 2, 4, 3, 1, 2,
+                              1, 3, 2, 3, 1, 2, 4, 5, 1, 3]
+}
+
+# Create DataFrame
+df = pd.DataFrame(data)
+
+print("Academic Performance Dataset")
+print(df.head())
+print()
+
+print("Missing Values")
+print(df.isnull().sum())
+print()
+
+
+# Fill missing values using mean
+
+df['Math_Score'] = df['Math_Score'].fillna(
+    df['Math_Score'].mean()
+)
+
+df['Reading_Score'] = df['Reading_Score'].fillna(
+    df['Reading_Score'].mean()
+)
+
+df['Writing_Score'] = df['Writing_Score'].fillna(
+    df['Writing_Score'].mean()
+)
+
+print("Dataset After Filling Missing Values")
+print(df.head())
+print()
+
+print("Boxplot for Numeric Columns")
+
+col = [
+    'Math_Score',
+    'Reading_Score',
+    'Writing_Score',
+    'Placement_Score'
+]
+
+df.boxplot(col)
+
+plt.show()
+
+print("Outlier Position in Math_Score")
+
+outlier = np.where(df['Math_Score'] > 100)
+
+print(outlier)
+print()
+
+
+df = df[df['Math_Score'] < 100]
+
+print("Dataset After Removing Outlier")
+print(df.head())
+print()
+
+current_year = 2025
+
+df['Club_Duration'] = current_year - df['Club_Join_Year']
+
+print("After Data Transformation")
+print(df[['Club_Join_Year', 'Club_Duration']].head())
+print()
+
+df['Log_Placement_Score'] = np.log10(df['Placement_Score'])
+
+print("Log Transformed Placement Score")
+print(df[['Placement_Score', 'Log_Placement_Score']].head())
+print()
+
+
+# Histogram Before Transformation
+
+print("Histogram Before Transformation")
+
+df['Placement_Score'].plot(kind='hist')
+
+plt.title("Placement Score")
+
+plt.show()
+
+
+# Histogram After Transformation
+
+print("Histogram After Log Transformation")
+
+df['Log_Placement_Score'].plot(kind='hist')
+
+plt.title("Log Placement Score")
+
+plt.show()
+print("Final Dataset")
+print(df.head())
+
+"""
+PRACTICAL EXPLANATION
+
+In this practical, an Academic Performance dataset of
+students was created using Python dictionary and converted
+into a pandas DataFrame.
+
+The dataset contains the following columns:
+1. Math_Score
+2. Reading_Score
+3. Writing_Score
+4. Placement_Score
+5. Club_Join_Year
+6. Placement_Offer_Count
+
+The following data wrangling operations were performed:
+
+1. Dataset Creation
+- A custom dataset containing student performance data
+  was created inside the code itself.
+- Some missing values and one outlier value were added
+  intentionally for preprocessing practice.
+
+2. Identification of Missing Values
+- Missing values were checked using:
+  df.isnull().sum()
+- This function displays total null values in each column.
+
+3. Handling Missing Values
+- Missing values were replaced using mean values
+  of respective columns.
+- fillna() function was used.
+
+Example:
+df['Math_Score'].fillna(df['Math_Score'].mean())
+
+4. Outlier Detection
+- Boxplot was used to visually identify outliers.
+- One extreme value (300) in Math_Score was treated
+  as an outlier.
+
+5. Outlier Removal
+- Outlier rows were removed using filtering condition.
+
+Example:
+df = df[df['Math_Score'] < 100]
+
+6. Data Transformation
+- Club_Join_Year was transformed into Club_Duration.
+- This transformation changes year values into duration
+  for better understanding.
+
+Formula:
+Club_Duration = Current_Year - Club_Join_Year
+
+7. Log Transformation
+- Log transformation was applied on Placement_Score
+  using log10().
+- This helps reduce skewness and makes distribution
+  more normal.
+
+8. Histogram Visualization
+- Histograms were plotted before and after transformation
+  to compare distribution changes.
+
+9. Final Dataset
+- Cleaned and transformed dataset was displayed.
+
+
+THEORY OF DATA WRANGLING
+
+Data Wrangling is the process of cleaning, organizing,
+transforming, and preparing raw data into a useful format
+for analysis and machine learning.
+
+It is also called Data Munging.
+
+Data wrangling improves:
+- data quality
+- model accuracy
+- consistency of dataset
+- analysis performance
+
+
+THEORY OF MISSING VALUES
+
+Missing values are empty or unavailable data values
+present in dataset.
+
+Types:
+1. None
+2. NaN (Not a Number)
+
+Functions used:
+- isnull()
+- notnull()
+- fillna()
+- dropna()
+
+Missing values can be handled using:
+- mean
+- median
+- mode
+- deleting rows or columns
+
+
+THEORY OF OUTLIERS
+
+Outliers are data values that are very different
+from other observations in dataset.
+
+Example:
+Most marks are between 60-90 but one value is 300.
+
+Outliers can:
+- affect mean
+- reduce model accuracy
+- distort analysis
+
+Methods to detect outliers:
+- Boxplot
+- Z-score
+- IQR method
+
+Methods to handle outliers:
+- remove outlier
+- replace with mean/median
+- capping
+
+
+THEORY OF DATA TRANSFORMATION
+
+Data Transformation converts data into a more useful
+and understandable format.
+
+Purpose:
+- improve analysis
+- reduce skewness
+- change scale
+- improve machine learning performance
+
+
+THEORY OF LOG TRANSFORMATION
+
+Log Transformation is used to reduce skewness in data.
+
+Formula:
+log(x)
+
+Advantages:
+- reduces large value impact
+- makes data distribution closer to normal
+- improves visualization and analysis
+
+
+THEORY OF HISTOGRAM
+
+Histogram is a graphical representation of frequency
+distribution of data.
+
+It helps to:
+- understand distribution
+- identify skewness
+- detect outliers
+
+
+CONCLUSION
+
+1. Missing values were identified and handled.
+2. Outliers were detected and removed.
+3. Data transformation techniques were applied.
+4. Log transformation reduced skewness.
+5. Data wrangling operations were successfully performed.
+"""
+"""
+THEORY OF SKEWNESS
+
+Skewness is the measure of asymmetry in the distribution
+of data.
+
+It shows whether the data is distributed equally or
+tilted towards one side.
+
+Types of Skewness:
+
+1. Positive Skewness (Right Skewed)
+- Tail is longer on the right side.
+- Some values are very large.
+- Mean is greater than median.
+
+Example:
+Most students scored between 60-80 but few students
+scored very high marks.
+
+2. Negative Skewness (Left Skewed)
+- Tail is longer on the left side.
+- Some values are very small.
+- Mean is smaller than median.
+
+3. Zero Skewness
+- Data is symmetric.
+- Mean, median, and mode are almost equal.
+- Follows normal distribution.
+
+
+EXPLANATION OF HISTOGRAM OUTPUT
+
+Histogram is used to visualize the distribution
+of numeric data.
+
+In this practical, two histograms were displayed:
+
+1. Histogram Before Log Transformation
+- It shows original Placement_Score values.
+- Data may appear slightly skewed.
+- Some larger values may stretch the graph.
+
+2. Histogram After Log Transformation
+- Log transformation reduces skewness.
+- Distribution becomes more balanced.
+- Data becomes closer to normal distribution.
+- Extreme values have less impact.
+
+Why this is important:
+- Many machine learning algorithms work better
+  when data follows normal distribution.
+- Reduced skewness improves model performance
+  and interpretation of data.
+
+Conclusion:
+The histogram after transformation looks more
+uniform and less skewed compared to the original
+histogram.
+"""

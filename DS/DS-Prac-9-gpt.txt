@@ -1,0 +1,79 @@
+# Import seaborn library for data visualization
+import seaborn as sns
+
+# Import matplotlib library for plotting graph
+import matplotlib.pyplot as plt
+
+# Load Titanic dataset
+dataset = sns.load_dataset('titanic')
+
+# Display first 5 rows of dataset
+print(dataset.head())
+
+# Display information about dataset
+print(dataset.info())
+
+# Create box plot
+# x='sex' represents gender
+# y='age' represents passenger age
+# hue='survived' separates survived and non-survived passengers
+sns.boxplot(x='sex', y='age', hue='survived', data=dataset)
+
+# Add title to graph
+plt.title("Age Distribution by Gender and Survival")
+
+# Label x-axis
+plt.xlabel("Gender")
+
+# Label y-axis
+plt.ylabel("Age")
+
+# Display graph
+plt.show()
+# THEORY
+
+# Data Visualization:
+# Data visualization is the graphical representation of data.
+# It helps to understand patterns, trends and relationships in dataset.
+
+# Seaborn Library:
+# Seaborn is a Python visualization library based on matplotlib.
+# It provides attractive statistical plots with simple syntax.
+
+# Titanic Dataset:
+# Titanic dataset contains details of passengers such as age, gender,
+# ticket fare, passenger class and survival status.
+
+# Box Plot:
+# Box plot is used to represent distribution of numerical data.
+# It displays minimum value, maximum value, median and quartiles.
+
+# Quartiles:
+# Q1 represents first 25% data.
+# Q2 represents median or middle value.
+# Q3 represents 75% data.
+
+# Interquartile Range (IQR):
+# IQR is the difference between Q3 and Q1.
+# It represents spread of middle 50% data.
+
+# Whiskers:
+# Whiskers show minimum and maximum range of data excluding outliers.
+
+# Outliers:
+# Outliers are unusual values that are very far from normal data.
+# They are represented by dots in box plot.
+
+# Hue Parameter:
+# Hue is used to divide data into categories using different colors.
+# Here survived column is used as hue parameter.
+
+# Inference from Box Plot:
+# Younger passengers had higher survival rate.
+# Female passengers survived more than male passengers.
+# Box plot helps to compare data distribution between categories.
+
+# Conclusion:
+# In this assignment, box plot is used to visualize age distribution
+# with respect to gender and survival status in Titanic dataset.
+# It helps in understanding survival patterns and data spread.

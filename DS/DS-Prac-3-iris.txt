@@ -1,0 +1,60 @@
+import pandas as pd
+from sklearn.datasets import load_iris
+
+# Load iris dataset
+iris_data = load_iris()
+
+# Create dataframe
+df = pd.DataFrame(
+    iris_data.data,
+    columns=['sepal_length', 'sepal_width',
+             'petal_length', 'petal_width']
+)
+
+# Add species column
+df['species'] = iris_data.target
+
+# Convert numeric labels to flower names
+df['species'] = df['species'].replace(
+    [0, 1, 2],
+    ['setosa', 'versicolor', 'virginica']
+)
+
+# Display first 5 rows
+print("First 5 Rows")
+print(df.head(5))
+print()
+
+# Group by species and calculate summary statistics
+grouped_stats = df.groupby('species')['sepal_length'].agg(
+    ['mean', 'median', 'min', 'max', 'std']
+)
+
+print("Summary Statistics of Sepal Length by Species")
+print(grouped_stats)
+print()
+
+# Create numeric mapping for species column
+species_mapping = {
+    species: i for i, species in enumerate(df['species'].unique())
+}
+
+df['species_numeric'] = df['species'].map(species_mapping)
+
+# Display mapping results
+print("First 5 Rows with Numeric Species Mapping")
+print(df[['species', 'species_numeric']].head())
+print()
+
+# Filter data into Setosa and Non-Setosa
+setosa = df[df['species'] == 'setosa']
+non_setosa = df[df['species'] != 'setosa']
+
+# Statistics for Setosa
+print("Statistics for Setosa")
+print(setosa['petal_length'].describe())
+print()
+
+# Statistics for Non-Setosa
+print("Statistics for Non-Setosa")
+print(non_setosa['petal_length'].describe())

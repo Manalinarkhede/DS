@@ -1,0 +1,302 @@
+import pandas as pd
+import numpy as np
+from sklearn.datasets import load_iris
+
+# Load iris dataset
+iris_data = load_iris()
+
+# Create DataFrame
+df = pd.DataFrame(
+    iris_data.data,
+    columns=[
+        'Sepal_Length',
+        'Sepal_Width',
+        'Petal_Length',
+        'Petal_Width'
+    ]
+)
+
+# Add species column
+df['Species'] = iris_data.target
+
+# Convert numeric labels to names
+df['Species'] = df['Species'].replace(
+    [0, 1, 2],
+    ['Iris-setosa', 'Iris-versicolor', 'Iris-virginica']
+)
+
+# Display dataset
+print("Iris Dataset")
+print(df.head())
+print()
+
+
+# Mean
+print("Mean of Sepal Length")
+print(df['Sepal_Length'].mean())
+print()
+
+# Median
+print("Median of Sepal Length")
+print(df['Sepal_Length'].median())
+print()
+
+# Mode
+print("Mode of Sepal Length")
+print(df['Sepal_Length'].mode())
+print()
+
+# Standard Deviation
+print("Standard Deviation of Sepal Length")
+print(df['Sepal_Length'].std())
+print()
+
+# Minimum Value
+print("Minimum Sepal Length")
+print(df['Sepal_Length'].min())
+print()
+
+# Maximum Value
+print("Maximum Sepal Length")
+print(df['Sepal_Length'].max())
+print()
+
+
+# Group by Species
+grouped_stats = df.groupby('Species')['Sepal_Length'].agg(
+    ['mean', 'median', 'min', 'max', 'std']
+)
+
+print("Summary Statistics Grouped by Species")
+print(grouped_stats)
+print()
+
+
+# Numeric mapping for species
+species_mapping = {
+    species: i for i, species in enumerate(df['Species'].unique())
+}
+
+df['Species_Numeric'] = df['Species'].map(species_mapping)
+
+print("Species Numeric Mapping")
+print(df[['Species', 'Species_Numeric']].head())
+print()
+
+
+# Arrays
+array1 = np.array(df['Sepal_Length'])
+
+print("Sepal Length Array")
+print(array1)
+print()
+
+print("Maximum Value")
+print(max(array1))
+print()
+
+print("Minimum Value")
+print(min(array1))
+print()
+
+
+# Describe statistics for each species
+
+setosa = df[df['Species'] == 'Iris-setosa']
+
+versicolor = df[df['Species'] == 'Iris-versicolor']
+
+virginica = df[df['Species'] == 'Iris-virginica']
+
+
+print("Statistics for Iris-setosa")
+print(setosa.describe())
+print()
+
+print("Statistics for Iris-versicolor")
+print(versicolor.describe())
+print()
+
+print("Statistics for Iris-virginica")
+print(virginica.describe())
+print()
+
+"""
+PRACTICAL EXPLANATION
+
+In this practical, statistical analysis was performed
+on the Iris Dataset using Python libraries such as
+pandas, numpy, and sklearn.
+
+The Iris dataset was loaded using load_iris() from sklearn.
+
+The dataset contains:
+1. Sepal_Length
+2. Sepal_Width
+3. Petal_Length
+4. Petal_Width
+5. Species
+
+The species in dataset are:
+- Iris-setosa
+- Iris-versicolor
+- Iris-virginica
+
+
+OPERATIONS PERFORMED
+
+1. Dataset Loading
+- Iris dataset was loaded using load_iris().
+- Dataset was converted into pandas DataFrame.
+
+2. Data Inspection
+- First 5 rows of dataset were displayed using head().
+
+3. Statistical Analysis
+The following statistical operations were performed
+on Sepal_Length column:
+- Mean
+- Median
+- Mode
+- Standard Deviation
+- Minimum
+- Maximum
+
+4. Grouped Statistics
+- Dataset was grouped according to Species column.
+- Summary statistics were calculated for each species.
+
+Functions used:
+groupby()
+agg()
+
+5. Numeric Mapping
+- Species names were converted into numeric values
+  using dictionary mapping.
+
+Example:
+Iris-setosa -> 0
+Iris-versicolor -> 1
+Iris-virginica -> 2
+
+6. Array Operations
+- Sepal_Length column was converted into numpy array.
+- Maximum and minimum values were displayed.
+
+7. Describe Function
+- describe() function was used for each species.
+- It displays:
+  mean,
+  count,
+  standard deviation,
+  minimum,
+  maximum,
+  percentiles.
+
+
+THEORY OF MEAN
+
+Mean is the arithmetic average of all observations.
+
+Formula:
+Mean = Sum of observations / Total observations
+
+It represents the central value of dataset.
+
+
+THEORY OF MEDIAN
+
+Median is the middle value of dataset when data
+is arranged in ascending or descending order.
+
+If number of observations is odd:
+Middle value is median.
+
+If number of observations is even:
+Average of two middle values is median.
+
+
+THEORY OF MODE
+
+Mode is the value that occurs most frequently
+in dataset.
+
+A dataset may have:
+- one mode
+- multiple modes
+- no mode
+
+
+THEORY OF STANDARD DEVIATION
+
+Standard deviation measures how far data values
+are spread from mean.
+
+Low standard deviation:
+- data is close to mean.
+
+High standard deviation:
+- data is widely spread.
+
+Formula:
+Standard Deviation = √Variance
+
+
+THEORY OF MINIMUM AND MAXIMUM
+
+Minimum:
+- smallest value in dataset.
+
+Maximum:
+- largest value in dataset.
+
+These values help to understand range of data.
+
+
+THEORY OF GROUPBY()
+
+groupby() function is used to divide data into groups
+based on categorical column.
+
+Example:
+Grouping data according to flower species.
+
+It helps to perform statistical analysis separately
+for each category.
+
+
+THEORY OF DESCRIBE()
+
+describe() function provides statistical summary
+of dataset.
+
+It displays:
+- count
+- mean
+- standard deviation
+- minimum
+- maximum
+- percentiles
+
+
+THEORY OF PERCENTILES
+
+Percentiles divide data into 100 equal parts.
+
+Example:
+25% percentile means 25% values are below that value.
+
+Common percentiles:
+- 25%
+- 50% (median)
+- 75%
+
+
+CONCLUSION
+
+1. Iris dataset was analyzed successfully.
+2. Statistical measures were calculated.
+3. Group-wise analysis was performed.
+4. Numeric mapping of categorical values was done.
+5. describe() function was used to obtain statistical summary.
+"""
